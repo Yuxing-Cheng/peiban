@@ -40,7 +40,10 @@ partial class FamilySync {
     // Browser extension IDs this program answers. The first is the development build (the key in
     // extension\manifest.json). Add the Chrome Web Store and Edge Add-ons IDs here when the stores
     // assign them (docs\扩展上架.md); Setup.ps1 reads the list with --extension-origins.
-    internal static readonly string[] ExtensionIds={"gbhkdgliolkamoafmojcdndmompknana"};
+    internal static readonly string[] ExtensionIds={
+        "gbhkdgliolkamoafmojcdndmompknana",
+        "fhpobemliappfheabdofjbjndgaggglk"
+    };
     static string ExtensionOrigin(string id){
         return "chrome-extension://"+id+"/";
     }
