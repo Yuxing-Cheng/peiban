@@ -1,0 +1,151 @@
+:root {
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  color: #1b3049;
+  background: #f3f6fa;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 1120px;
+  margin: 44px auto;
+  padding: 0 24px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #526a83;
+}
+h1 {
+  font-size: 32px;
+  margin: 12px 0;
+}
+h2 {
+  font-size: 21px;
+  margin: 28px 0 16px;
+}
+.intro,
+footer {
+  line-height: 1.8;
+  color: #51647a;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 26px 0;
+}
+.cards article {
+  padding: 25px;
+  background: white;
+  border: 1px solid #dfe7f0;
+  border-radius: 14px;
+}
+.cards span {
+  display: block;
+  color: #63748a;
+  font-size: 14px;
+}
+.cards strong {
+  display: block;
+  font-size: 30px;
+  margin-top: 14px;
+  font-variant-numeric: tabular-nums;
+}
+button {
+  background: #214f77;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 17px;
+  cursor: pointer;
+  font: inherit;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.table {
+  overflow: auto;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #dfe7f0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  white-space: nowrap;
+}
+th,
+td {
+  text-align: left;
+  padding: 15px;
+  border-bottom: 1px solid #e7ecf2;
+}
+th {
+  background: #e8eff7;
+  font-size: 14px;
+}
+td {
+  font-size: 14px;
+}
+.days {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.day {
+  background: white;
+  padding: 15px 20px;
+  border: 1px solid #dfe7f0;
+  border-radius: 10px;
+}
+.day b {
+  display: block;
+  margin-top: 8px;
+}
+.muted,
+#status {
+  font-size: 13px;
+  color: #60758b;
+}
+footer {
+  margin: 35px 0;
+  font-size: 13px;
+}
+#more {
+  margin-top: 16px;
+}
+@media (max-width: 680px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .cards strong {
+    font-size: 25px;
+  }
+  header {
+    align-items: flex-start;
+  }
+  h1 {
+    font-size: 25px;
+  }
+}
+.video-titles {
+  white-space: normal;
+  min-width: 260px;
+  max-width: 440px;
+  overflow-wrap: anywhere;
+}
+.video-titles ul {
+  padding-left: 18px;
+  margin: 0;
+}
+.video-titles li + li {
+  margin-top: 8px;
+}

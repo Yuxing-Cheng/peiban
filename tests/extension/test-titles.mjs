@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {initial,observe,videoFromTab} from '../../extension/core.mjs';
+const tab=(id,title)=>({url:`https://www.youtube.com/watch?v=${id}`,title:title+' - YouTube',status:'complete'});
+const a=videoFromTab(tab('videoA','第一部视频')),b=videoFromTab(tab('videoB','第二部视频'));
+assert.equal(a.title,'第一部视频');
+assert.equal(videoFromTab({url:'https://www.youtube.com/results?search_query=private',title:'private - YouTube'}),null);
+assert.equal(videoFromTab({...tab('videoA','加载中'),status:'loading'}),null);
+assert.equal(videoFromTab({url:'https://www.youtube.com/shorts/abc',title:'短视频 - YouTube'}).title,'短视频');
+const s=initial(),target={tabId:1,windowId:1};
+observe(s,{...target,video:a},1000);observe(s,{...target,video:a},6000);observe(s,{...target,video:b},11000);
+observe(s,{...target,video:{...b,title:'第二部视频（更新标题）'}},16000);observe(s,null,18000);
+assert.equal(s.sessions.length,1);assert.equal(s.sessions[0].videos.length,2);assert.equal(s.sessions[0].videos[1].title,'第二部视频（更新标题）');
+assert.equal(s.sessions[0].ms,17000);
+const old=initial();observe(old,target,1000);observe(old,{...target,video:a},2000);assert.equal(old.active.videos[0].title,'第一部视频');
+console.log('PASS title extraction, Shorts, exclusion of search/loading pages, multi-video session, deduplication, title updates, unchanged timing, old-session compatibility.');

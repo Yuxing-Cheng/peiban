@@ -1,0 +1,9 @@
+﻿# Files a computer needs to run and upgrade, relative to the repository root. Used by
+# Update-SecondPC.ps1 (copy from the share) and by Setup.ps1 on the record host (the bundle pushed
+# to the other computers). Extension files are added automatically.
+FamilySync\FamilySync.exe
+FamilySync\Setup.ps1
+FamilySync\Repair-Monitors.ps1
+FamilySync\Apply-Update.ps1
+FamilySync\Update-Files.txt
+使用说明.md

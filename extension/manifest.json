@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "陪伴时光",
+  "description": "配合桌面程序记录 Chrome 和 Edge 中可见视频的播放时间（含分屏和画中画），并执行本机 YouTube 每日限额。",
+  "version": "2.5.0",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "storage",
+    "alarms",
+    "idle",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://*.youtube.com/*",
+    "https://youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "查看使用时间记录"
+  },
+  "options_page": "report.html",
+  "incognito": "not_allowed",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.youtube.com/*",
+        "https://youtube.com/*"
+      ],
+      "js": [
+        "heartbeat.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzIXhdtfwup8lD9o9gOMfoxH7HtEPAmvKJzWU2Bd2BOXkQpLN31k4fyYX2Bc/vWXt/Rq1dxuA+asI5OcSGgOx+E3gvkd/iFgE6nVyCtsSaVVucabIqnbumgC84HLRZaBMXRlR1Sn88+oa+XebECyekusCPqqoLlBqldTwpPjaKyG9sir/MXWPNV67C0vuwpC4KY7fQE2lPBL+OqLwcXb5mwN/Qn7/CeggmQhN7QZt4vu78IrXuSzQdi3Cd5LPe1GKcYFPby/9OY4SAggtoPcjZ9vFdtVBJtBNJNHUxRXNqHrFhSLABsxQIjf4rZey9/s5B5N7meYz97F7XjkzGPtknwIDAQAB"
+}

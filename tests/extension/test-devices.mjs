@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {initial,ensureDevice,renameDevice,observe,dayKey} from '../../extension/core.mjs';
+import {snapshot,importSnapshot,deviceTotals} from '../../extension/devices.mjs';
+const t=Date.now(),target={tabId:1,windowId:1};
+const a=renameDevice(ensureDevice(initial()),'客厅电脑'),b=renameDevice(ensureDevice(initial()),'书房电脑');
+assert.notEqual(a.device.id,b.device.id);
+observe(a,target,t);observe(a,null,t+5000);observe(b,target,t);observe(b,null,t+8000);
+assert.equal(a.sessions[0].deviceName,'客厅电脑');assert.equal(b.sessions[0].deviceName,'书房电脑');
+let imports=importSnapshot({},snapshot(b),a.device.id);
+const totals=deviceTotals(a,imports,dayKey(t));assert.equal(totals.length,2);assert.equal(totals[0].total,5000);assert.equal(totals[1].total,8000);
+assert.throws(()=>importSnapshot(imports,imports[b.device.id],a.device.id));
+const next=snapshot(b);next.exportedAt=imports[b.device.id].exportedAt+1;imports=importSnapshot(imports,next,a.device.id);assert.equal(Object.keys(imports).length,1);
+assert.throws(()=>importSnapshot({},snapshot(a),a.device.id));
+renameDevice(a,'客厅笔记本');assert.equal(a.sessions[0].deviceName,'客厅笔记本');
+const legacy=initial();observe(legacy,target,t);observe(legacy,null,t+3000);ensureDevice(legacy);assert.equal(legacy.sessions[0].deviceId,'legacy');assert.equal(legacy.dailyByDevice.legacy[dayKey(t)],3000);
+assert.equal(deviceTotals(legacy,{},dayKey(t))[0].total,0);
+const bad=snapshot(b);bad.sessions[0].ms=-10;assert.throws(()=>importSnapshot({},bad,a.device.id));
+console.log('PASS unique local device IDs, per-session names, separate totals, replace-not-add imports, stale/self import rejection, rename, legacy preservation, invalid data rejection.');

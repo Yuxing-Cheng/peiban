@@ -1,0 +1,7 @@
+{
+  "name": { "message": "陪伴时光" },
+  "description": {
+    "message": "配合“陪伴时光”桌面程序，记录这台电脑上 YouTube 视频的可见播放时间，并执行家长设置的每日时长。记录只保存在本机和家庭局域网内。"
+  },
+  "actionTitle": { "message": "查看使用时间记录" }
+}

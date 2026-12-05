@@ -1,0 +1,17 @@
+# Builds with the C# compiler that ships with Windows and runs the automated tests.
+# The headless Edge tests are not run here: they read a computer's own records.
+name: test
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build and test
+        shell: powershell
+        run: .\Test.ps1

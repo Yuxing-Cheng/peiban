@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陪伴时光 · 帮助</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf9;--fg:#23201b;--muted:#6b655b;--line:#ddd6c8;--accent:#1f6a58;--warn:#a2393a;--code:#efeadf}
+@media (prefers-color-scheme:dark){:root{--bg:#171613;--card:#201e1a;--fg:#ece7dc;--muted:#a59e90;--line:#3a362e;--accent:#6fc7ae;--warn:#ee8a86;--code:#2a2721;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+h1{font-size:26px;margin:0}
+.sub{color:var(--muted);margin:0 0 20px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+nav a{background:var(--card);border:1px solid var(--line);color:var(--fg);text-decoration:none;padding:3px 11px;border-radius:999px;font-size:13px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 20px 14px;margin-top:16px}
+h2{font-size:18px;margin:14px 0 6px}
+p{margin:8px 0}
+ol,ul{margin:6px 0;padding-left:22px}
+li{margin:4px 0}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;background:var(--code);padding:1px 5px;border-radius:4px}
+.ok{color:var(--accent);font-weight:600}
+.bad{color:var(--warn);font-weight:600}
+.note{color:var(--muted);font-size:13.5px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f6a58"/><circle cx="29" cy="35" r="17" fill="none" stroke="#fff" stroke-width="6"/><circle cx="48" cy="17" r="7" fill="#f6c453"/></svg>
+<h1>陪伴时光 · 帮助</h1>
+</header>
+<p class="sub">记录孩子在家里几台电脑上玩 Roblox 和看 YouTube 的时间，并可以给每台电脑设 YouTube 每日时长。</p>
+<nav><a href="#daily">每天怎么用</a><a href="#status">状态</a><a href="#roblox">Roblox</a><a href="#youtube">YouTube 时长</a><a href="#add">添加电脑</a><a href="#upgrade">升级</a><a href="#stop">停用和卸载</a><a href="#limits">做不到的事</a><a href="#data">数据</a></nav>
+
+<section id="daily">
+<h2>每天怎么用</h2>
+<ol>
+<li>双击桌面上的“陪伴时光”。最上面是这台电脑今天的 YouTube 和 Roblox 时间。</li>
+<li>点“打开使用记录”，看所有电脑的汇总、日历和每一段的明细。</li>
+<li>平时不用做别的。程序在登录 Windows 后自动运行，右下角托盘里有“陪伴时光”图标。</li>
+</ol>
+</section>
+
+<section id="status">
+<h2>三行状态是什么意思</h2>
+<ul>
+<li><b>同步</b>：这台电脑和记录主机之间最近一次交换记录的情况。</li>
+<li><b>YouTube 记录</b>：记录播放时间的后台程序是否在运行。</li>
+<li><b>Roblox 监控</b>：启动 Roblox 时要家长密码的那个程序是否在运行。</li>
+</ul>
+<p><span class="ok">✓ 绿色</span>表示正常。<span class="bad">✕ 红色</span>表示有问题，原因写在这一行下面。打开“陪伴时光”窗口时，它会自动把没有运行的部分重新启动；仍然是红色时，点“重新启动监控”。</p>
+<p class="note">使用记录里某一天显示“未记录”或“记录可能不完整”，意思是那段时间程序没有运行，无法确认是否使用过，不代表没有使用。</p>
+</section>
+
+<section id="roblox">
+<h2>Roblox</h2>
+<ul>
+<li>每次启动 Roblox 都会先弹出家长密码框。输入密码和这次用的 Roblox 用户名后，游戏才会打开。</li>
+<li>用户名是家长填的，程序没有办法核实，所以使用记录里标着“未验证”。</li>
+<li>游戏自己重新启动（更新、换一个游戏），或者关闭后 15 秒内再打开，不用再输密码，算同一次游戏。</li>
+<li>输完密码后 Roblox 大约要 10 秒才出现窗口，请等一下，不要再点一次启动。</li>
+</ul>
+</section>
+
+<section id="youtube">
+<h2>YouTube 每日时长</h2>
+<ol>
+<li>在“陪伴时光”里点“YouTube 每日时长”，输入家长密码。</li>
+<li>勾选“启用”，分别填周一到周五、周六周日每天的分钟数。每台电脑单独设置、单独计算。</li>
+</ol>
+<ul>
+<li>还剩 10 分钟和 2 分钟时，YouTube 页面右下角会提醒。用完后视频暂停。</li>
+<li>想多给一点时间：在暂停页面点“家长解锁…”，输入家长密码，可以加 15、30 或 60 分钟，只对当天有效。</li>
+<li>只计算看得见的播放时间：视频被别的窗口挡住大半时不计时。</li>
+<li>程序读不到今天已经看了多久时，不会暂停视频，以免误锁。</li>
+</ul>
+<p class="note">需要在 Edge 和 Chrome 里装好“陪伴时光”扩展，时间才会被记录。</p>
+</section>
+
+<section id="add">
+<h2>添加一台电脑</h2>
+<ol>
+<li>在记录主机的“陪伴时光”里点“＋ 添加一台电脑”，屏幕上出现 8 位配对码，10 分钟内有效。</li>
+<li>在新电脑上打开记录主机的共享文件夹，双击 <code>安装陪伴时光.cmd</code>，在管理员提示里点“是”。</li>
+<li>在新电脑的“加入家庭”窗口输入配对码。两台电脑会显示同一个 6 位核对数字，确认一样再继续。</li>
+<li>给新电脑设家长密码，再按提示在浏览器里加载扩展。</li>
+</ol>
+</section>
+
+<section id="upgrade">
+<h2>升级</h2>
+<ol>
+<li>在记录主机上完全退出 Roblox，双击 <code>安装陪伴时光.cmd</code>，等窗口显示“完成”。</li>
+<li>在主机上试一次：启动 Roblox 应该要密码，播一段 YouTube 后“陪伴时光”里时间会增加。</li>
+<li>都正常后，在“陪伴时光”的“更新”一栏点“推送给其他电脑”。其他电脑会自动升级，正在玩 Roblox 的会等游戏退出。</li>
+</ol>
+<p class="note">窗口最下面的版本号可以用来核对每台电脑是不是同一个版本。</p>
+</section>
+
+<section id="stop">
+<h2>停用和卸载</h2>
+<p>在“陪伴时光”窗口最下面点红色的“停用这台电脑的记录和监控…”，输入家长密码。停用后这台电脑不再记录、不再要 Roblox 密码、不再同步；已有的记录和家长密码都保留。再运行一次 <code>安装陪伴时光.cmd</code> 就能重新启用。</p>
+<p>彻底卸载：打开 Windows 设置 → 应用，找到“陪伴时光”，点“卸载”。它会先问家长密码，再问是否同时删除这台电脑上的使用记录。卸载后请在 Edge 和 Chrome 的扩展管理页移除“陪伴时光”扩展。</p>
+</section>
+
+<section id="limits">
+<h2>它做不到的事</h2>
+<ul>
+<li><b>防不住有意绕过。</b>孩子和家长共用 Windows 管理员账户时，孩子可以结束程序、停用扩展或用无痕窗口。家长密码只能防误点。</li>
+<li>只记录 Edge 和 Chrome 里的 YouTube，其他浏览器、手机和电视上的不记录。</li>
+<li>只记录装了“陪伴时光”的 Windows 电脑。</li>
+<li>分不清是哪个孩子在看 YouTube，所以时长按电脑算。</li>
+</ul>
+</section>
+
+<section id="data">
+<h2>数据在哪里</h2>
+<ul>
+<li>记录保存在每台电脑自己的硬盘上，并通过家里的局域网加密同步到记录主机。不上传到任何网站或服务器。</li>
+<li>使用记录显示最近 90 天。更早的记录仍保留在电脑上，不会自动删除。卸载时可以选择一起删除。</li>
+<li>记录的内容：YouTube 视频的标题、网址和播放时段；Roblox 的游戏时段和家长填写的用户名。</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

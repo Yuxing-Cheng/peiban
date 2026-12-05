@@ -1,0 +1,20 @@
+# Build outputs (rebuild with Build.ps1 / Build-Release.ps1)
+build/
+dist/
+*.exe
+*.zip
+# Where Publish.ps1 copies the deploy folder on this computer (a local path, not for the repository)
+publish-target.txt
+# Snapshot folders from before git; history now lives in git
+**/backup-*/
+*.backup-*
+# Generated test artefacts
+*.png
+!extension/icon*.png
+test-results.txt
+# Office / Windows / OneDrive noise
+~$*
+desktop.ini
+*.docx
+CLAUDE.local.md
+private-words.txt

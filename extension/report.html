@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YouTube 使用时间记录</title><link rel="stylesheet" href="report.css"></head>
+<body><main><header><div><div class="eyebrow">陪伴时光</div><h1>YouTube 使用记录</h1></div><button id="export">导出 CSV</button></header>
+<p class="intro">仅累计 Chrome 在前台、当前标签页为 YouTube 的时间。切换标签页或应用、最小化、锁屏时停止计时。</p>
+<section><h2>家庭局域网自动汇总</h2><button id="open-lan">打开两台电脑的自动汇总报告</button><p id="lan-status">正在检查本机同步连接…</p></section><details><summary>本地记录与旧版手动备份</summary><section><h2>电脑与汇总</h2><label>这台电脑的名称 <input id="device-name" maxlength="60" placeholder="例如：客厅电脑"></label> <button id="save-device">保存名称</button><p>每台电脑首次设置不同名称。另一台电脑的时间需先导出，再在这里导入；不会自动同步。旧版无设备标签的时间不计入具名电脑汇总。</p><div id="devices" class="days"></div><p><button id="export-device">导出本机设备记录</button> <button id="import-device">导入另一台电脑记录</button><input id="device-file" type="file" accept=".json,application/json" hidden></p><p id="device-message" role="status"></p></section><section class="cards"><article><span>本机今天（含旧记录）</span><strong id="today">—</strong></article><article><span>本机累计（含旧记录）</span><strong id="total">—</strong></article><article><span>全部已显示时段</span><strong id="count">—</strong></article></section>
+<p id="status" role="status">正在读取本机记录…</p>
+<section><h2>本机每日累计</h2><div id="daily" class="days"></div></section>
+<section><h2>每次使用记录</h2><div class="table"><table><thead><tr><th>电脑</th><th>开始时间</th><th>结束时间</th><th>使用时长</th><th>状态</th><th>视频标题（前台出现过）</th></tr></thead><tbody id="sessions"></tbody></table></div><p id="empty" hidden>还没有记录。打开 YouTube 并停留几秒后，再回到这里查看。</p><button id="more" hidden>显示更多</button></section>
+</details><footer>记录先保存在本机，安装并配对同步程序后，会通过加密家庭局域网连接同步给记录主机和另一台已配对电脑；不上传云端。记录前台视频页的标签标题，不能证明实际播放或观看完成。未记录搜索词和账号；也不监控其他网站。首页、暂停视频时仍计时，这不是实际视频播放时长。后台播放和画中画不计入。无痕窗口、其他浏览器、其他 Chrome 用户配置不在范围内。浏览器崩溃或监测中断会标明结束未知，并只计算最后确认的时间；正常精度约为秒级。停用或卸载扩展会停止记录，卸载可能删除记录。</footer>
+</main><script type="module" src="report.js"></script></body></html>

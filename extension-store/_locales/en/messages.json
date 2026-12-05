@@ -1,0 +1,7 @@
+{
+  "name": { "message": "Peiban (陪伴时光)" },
+  "description": {
+    "message": "Works with the Peiban desktop program for Windows to record YouTube watch time and apply a parent's daily limit. Data stays local."
+  },
+  "actionTitle": { "message": "Open the usage record" }
+}
