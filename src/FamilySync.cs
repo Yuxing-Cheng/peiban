@@ -37,12 +37,14 @@ partial class FamilySync {
     static Exception ListenError;
     static readonly object Gate=new object();
     static Config C;
-    // Browser extension IDs this program answers. The first is the development build (the key in
-    // extension\manifest.json). Add the Chrome Web Store and Edge Add-ons IDs here when the stores
-    // assign them (docs\扩展上架.md); Setup.ps1 reads the list with --extension-origins.
+    // Browser extension IDs this program answers: the development build (the key in
+    // extension\manifest.json), then the Chrome Web Store and the Edge Add-ons IDs. Add a store ID
+    // here when a store assigns one (docs\扩展上架.md); Setup.ps1 reads the list with
+    // --extension-origins.
     internal static readonly string[] ExtensionIds={
         "gbhkdgliolkamoafmojcdndmompknana",
-        "fhpobemliappfheabdofjbjndgaggglk"
+        "fhpobemliappfheabdofjbjndgaggglk",
+        "eebnbmgicbogahhbjmbdejhhfofjmlop"
     };
     static string ExtensionOrigin(string id){
         return "chrome-extension://"+id+"/";

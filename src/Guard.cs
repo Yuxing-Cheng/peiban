@@ -159,6 +159,11 @@ class Guard : Form
         foreach (Session s in sessions.Where(x => x.Status == "running")) s.Status = "interrupted_end_unknown";
         Save();
         ContextMenuStrip menu = new ContextMenuStrip();
+        var open = menu.Items.Add("打开陪伴时光", null, delegate {
+            OpenPanel();
+        });
+        open.Font = new Font(open.Font, FontStyle.Bold);
+        menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add("查看Roblox使用记录", null, delegate {
             lock (sync) {
                 Save();
@@ -191,11 +196,10 @@ class Guard : Form
             Visible = true,
             ContextMenuStrip = menu
         };
-        tray.DoubleClick += delegate {
-            lock (sync) {
-                Save();
-                OpenReport();
-            }
+        // A left click opens the 陪伴时光 window (the same as the desktop icon); the right-click
+        // menu keeps the reports and stopping the monitor.
+        tray.MouseClick += (s, e) => {
+            if (e.Button == MouseButtons.Left) OpenPanel();
         };
         Shown += delegate {
             Hide();
@@ -712,6 +716,14 @@ class Guard : Form
         List<Session> list=File.Exists(State) ? new JavaScriptSerializer().Deserialize<List<Session>>(File.ReadAllText(State)) : new List<Session>();
         WriteReport(list);
         OpenReport();
+    }
+    static void OpenPanel() {
+        try {
+            Process.Start(new ProcessStartInfo(
+                Process.GetCurrentProcess().MainModule.FileName,
+                "--panel"
+                ) { UseShellExecute = false });
+        } catch { }
     }
     static void OpenReport() {
         ShowReportFile();

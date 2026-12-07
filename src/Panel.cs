@@ -330,8 +330,39 @@ partial class FamilySync {
             ){UseShellExecute=false,CreateNoWindow=true});
     }
 
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    static extern bool ShowWindow(IntPtr window,int command);
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    static extern bool SetForegroundWindow(IntPtr window);
+    // One 陪伴时光 window at a time: a second start (desktop icon, tray click) brings the open one
+    // to the front instead.
+    static void ShowOpenPanel(){
+        int me=Process.GetCurrentProcess().Id;
+        foreach(var p in Process.GetProcessesByName(Process.GetCurrentProcess().ProcessName)){
+            if(p.Id==me||p.MainWindowHandle==IntPtr.Zero||p.MainWindowTitle!="陪伴时光")continue;
+            ShowWindow(p.MainWindowHandle,9);
+            SetForegroundWindow(p.MainWindowHandle);
+            return;
+        }
+    }
+
     static int PanelDialog(){
         FreeConsole();
+        bool first;
+        var only=new Mutex(true,"Local\\PeibanPanel",out first);
+        if(!first){
+            ShowOpenPanel();
+            return 0;
+        }
+        try{
+            return PanelWindow();
+        }finally{
+            only.ReleaseMutex();
+            only.Dispose();
+        }
+    }
+
+    static int PanelWindow(){
         Application.EnableVisualStyles();
         var first=ReadPanelState();
         Color green=Color.FromArgb(31,106,88),red=Color.FromArgb(162,57,58),gray=SystemColors.GrayText;
